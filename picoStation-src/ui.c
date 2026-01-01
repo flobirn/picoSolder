@@ -98,8 +98,6 @@ void ui_init_ext(){
     lv_chart_set_range(objects.chart, LV_CHART_AXIS_PRIMARY_Y, 0, 500);
     lv_chart_set_range(objects.chart, LV_CHART_AXIS_SECONDARY_Y, 0, 100);
     lv_chart_refresh(objects.chart); /*Required after direct set*/
-    lv_textarea_add_text(objects.info_textarea, "picoSolder v0.0\n");
-
     lv_obj_set_tile(tv, main_tile, LV_ANIM_OFF);
     lv_scr_load_anim(tv, LV_SCR_LOAD_ANIM_FADE_IN, 200, 0, false);
     

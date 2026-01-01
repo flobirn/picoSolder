@@ -29,6 +29,8 @@
 #define DRAW_BUF_SIZE (TFT_HOR_RES * TFT_VER_RES / 10 * (LV_COLOR_DEPTH / 8))
 uint32_t draw_buf[DRAW_BUF_SIZE / 4];
 
+extern char version_string[];
+
 /* playground */
 uint32_t counter = 0;
 uint8_t state_counter = 0;

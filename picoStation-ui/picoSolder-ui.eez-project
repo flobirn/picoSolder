@@ -86,7 +86,7 @@
         {
           "objID": "b496009f-11d0-43a6-ccf2-36f65d85a307",
           "fileName": "ui.c",
-          "template": "#if defined(EEZ_FOR_LVGL)\n#include <eez/core/vars.h>\n#endif\n\n#include \"ui.h\"\n#include \"screens.h\"\n#include \"images.h\"\n#include \"actions.h\"\n#include \"vars.h\"\n\n#include \"ui_callbacks.h\"\n\n//${eez-studio GUI_ASSETS_DEF}\n\n//${eez-studio LVGL_NATIVE_VARS_TABLE_DEF}\n\n//${eez-studio LVGL_ACTIONS_ARRAY_DEF}\n\nextra_objects_t extra_objects;\n\n#if defined(EEZ_FOR_LVGL)\n\nvoid ui_init() {\n    eez_flow_init(assets, sizeof(assets), (lv_obj_t **)&objects, sizeof(objects), images, sizeof(images), actions);\n}\n\nvoid ui_tick() {\n    eez_flow_tick();\n    tick_screen(g_currentScreen);\n}\n\n#else\n\n#include <string.h>\n\nstatic int16_t currentScreen = -1;\n\nstatic lv_obj_t *getLvglObjectFromIndex(int32_t index) {\n    if (index == -1) {\n        return 0;\n    }\n    return ((lv_obj_t **)&objects)[index];\n}\n\nvoid loadScreen(enum ScreensEnum screenId) {\n    currentScreen = screenId - 1;\n    lv_obj_t *screen = getLvglObjectFromIndex(currentScreen);\n    lv_scr_load_anim(screen, LV_SCR_LOAD_ANIM_FADE_IN, 200, 0, false);\n}\n\nvoid ui_init() {\n    create_screens();\n//${eez-studio LVGL_LOAD_FIRST_SCREEN}\n}\n\nstatic  void move_children(lv_obj_t* from, lv_obj_t* to) {\n  if ((from == NULL) || (to == NULL)) return;\n\n  while(lv_obj_get_child_cnt(from) > 0) {\n    lv_obj_t * child = lv_obj_get_child(from, -1); //get last child\n    if (child != NULL) {\n      lv_obj_set_parent(child, to);\n    }\n  }\n}\n\n\nvoid ui_init_ext(){\n    create_screens();\n    ui_init_callbacks();\n\n    lv_obj_t * tv = lv_tileview_create(NULL);\n    lv_obj_t * main_tile = lv_tileview_add_tile(tv, 1, 1, LV_DIR_ALL);\n    move_children(objects.main, main_tile);\n    //lv_free(objects.main);\n\n    lv_obj_t * setpoint_tile = lv_tileview_add_tile(tv, 0, 1, LV_DIR_RIGHT);\n    move_children(objects.setpoint, setpoint_tile);\n    //lv_free(objects.setpoint);\n    \n    lv_obj_t * options_tile = lv_tileview_add_tile(tv, 1, 0, LV_DIR_BOTTOM);\n    move_children(objects.options, options_tile);\n    //lv_free(objects.options);\n    \n    lv_obj_t * chart_tile = lv_tileview_add_tile(tv, 2, 1, LV_DIR_LEFT);\n    move_children(objects.chart_screen, chart_tile);\n    \n    lv_obj_t * info_tile = lv_tileview_add_tile(tv, 1, 2, LV_DIR_TOP);\n    move_children(objects.info, info_tile);\n    //lv_free(objects.info);\n\n\n    lv_chart_set_div_line_count(objects.chart, 5, 6);\n    /*Add two data series*/\n    extra_objects.temperature_series = lv_chart_add_series(objects.chart, lv_palette_main(LV_PALETTE_RED), LV_CHART_AXIS_PRIMARY_Y);\n    extra_objects.power_series = lv_chart_add_series(objects.chart, lv_palette_main(LV_PALETTE_BLUE), LV_CHART_AXIS_SECONDARY_Y);\n    lv_chart_set_range(objects.chart, LV_CHART_AXIS_PRIMARY_Y, 0, 500);\n    lv_chart_set_range(objects.chart, LV_CHART_AXIS_SECONDARY_Y, 0, 100);\n    lv_chart_refresh(objects.chart); /*Required after direct set*/\n    lv_textarea_add_text(objects.info_textarea, \"picoSolder v0.0\\n\");\n\n    lv_obj_set_tile(tv, main_tile, LV_ANIM_OFF);\n    lv_scr_load_anim(tv, LV_SCR_LOAD_ANIM_FADE_IN, 200, 0, false);\n    \n}\n\nvoid ui_tick() {\n    tick_screen(currentScreen);\n}\n\n\n#endif\n"
+          "template": "#if defined(EEZ_FOR_LVGL)\n#include <eez/core/vars.h>\n#endif\n\n#include \"ui.h\"\n#include \"screens.h\"\n#include \"images.h\"\n#include \"actions.h\"\n#include \"vars.h\"\n\n#include \"ui_callbacks.h\"\n\n//${eez-studio GUI_ASSETS_DEF}\n\n//${eez-studio LVGL_NATIVE_VARS_TABLE_DEF}\n\n//${eez-studio LVGL_ACTIONS_ARRAY_DEF}\n\nextra_objects_t extra_objects;\n\n#if defined(EEZ_FOR_LVGL)\n\nvoid ui_init() {\n    eez_flow_init(assets, sizeof(assets), (lv_obj_t **)&objects, sizeof(objects), images, sizeof(images), actions);\n}\n\nvoid ui_tick() {\n    eez_flow_tick();\n    tick_screen(g_currentScreen);\n}\n\n#else\n\n#include <string.h>\n\nstatic int16_t currentScreen = -1;\n\nstatic lv_obj_t *getLvglObjectFromIndex(int32_t index) {\n    if (index == -1) {\n        return 0;\n    }\n    return ((lv_obj_t **)&objects)[index];\n}\n\nvoid loadScreen(enum ScreensEnum screenId) {\n    currentScreen = screenId - 1;\n    lv_obj_t *screen = getLvglObjectFromIndex(currentScreen);\n    lv_scr_load_anim(screen, LV_SCR_LOAD_ANIM_FADE_IN, 200, 0, false);\n}\n\nvoid ui_init() {\n    create_screens();\n//${eez-studio LVGL_LOAD_FIRST_SCREEN}\n}\n\nstatic  void move_children(lv_obj_t* from, lv_obj_t* to) {\n  if ((from == NULL) || (to == NULL)) return;\n\n  while(lv_obj_get_child_cnt(from) > 0) {\n    lv_obj_t * child = lv_obj_get_child(from, -1); //get last child\n    if (child != NULL) {\n      lv_obj_set_parent(child, to);\n    }\n  }\n}\n\n\nvoid ui_init_ext(){\n\n    create_screens();\n    ui_init_callbacks();\n\n    lv_obj_t * tv = lv_tileview_create(NULL);\n    lv_obj_t * main_tile = lv_tileview_add_tile(tv, 1, 1, LV_DIR_ALL);\n    move_children(objects.main, main_tile);\n    //lv_free(objects.main);\n\n    lv_obj_t * setpoint_tile = lv_tileview_add_tile(tv, 0, 1, LV_DIR_RIGHT);\n    move_children(objects.setpoint, setpoint_tile);\n    //lv_free(objects.setpoint);\n    \n    lv_obj_t * options_tile = lv_tileview_add_tile(tv, 1, 0, LV_DIR_BOTTOM);\n    move_children(objects.options, options_tile);\n    //lv_free(objects.options);\n    \n    lv_obj_t * chart_tile = lv_tileview_add_tile(tv, 2, 1, LV_DIR_LEFT);\n    move_children(objects.chart_screen, chart_tile);\n    \n    lv_obj_t * info_tile = lv_tileview_add_tile(tv, 1, 2, LV_DIR_TOP);\n    move_children(objects.info, info_tile);\n    //lv_free(objects.info);\n\n\n    lv_chart_set_div_line_count(objects.chart, 5, 6);\n    /*Add two data series*/\n    extra_objects.temperature_series = lv_chart_add_series(objects.chart, lv_palette_main(LV_PALETTE_RED), LV_CHART_AXIS_PRIMARY_Y);\n    extra_objects.power_series = lv_chart_add_series(objects.chart, lv_palette_main(LV_PALETTE_BLUE), LV_CHART_AXIS_SECONDARY_Y);\n    lv_chart_set_range(objects.chart, LV_CHART_AXIS_PRIMARY_Y, 0, 500);\n    lv_chart_set_range(objects.chart, LV_CHART_AXIS_SECONDARY_Y, 0, 100);\n    lv_chart_refresh(objects.chart); /*Required after direct set*/\n\n    //info table\n    lv_table_set_row_cnt(objects.info_table, 10);\n    lv_table_set_col_cnt(objects.info_table, 3);\n    for (int col=0; col<3;col++) {\n        lv_table_set_column_width(objects.info_table, col, 100);\n    }\n    lv_table_set_cell_ctrl(objects.info_table, 0, 1, LV_TABLE_CELL_CTRL_MERGE_RIGHT);\n    lv_table_set_cell_ctrl(objects.info_table, 1, 1, LV_TABLE_CELL_CTRL_MERGE_RIGHT);\n    lv_table_set_cell_ctrl(objects.info_table, 2, 1, LV_TABLE_CELL_CTRL_MERGE_RIGHT);\n\n    lv_table_set_cell_value(objects.info_table, 0, 0, \"picoSolder\");\n    lv_table_set_cell_value(objects.info_table, 1, 0, \"LVGL space\");\n    lv_table_set_cell_value(objects.info_table, 2, 0, \"free heap\");\n    \n\n    lv_obj_set_tile(tv, main_tile, LV_ANIM_OFF);\n    lv_scr_load_anim(tv, LV_SCR_LOAD_ANIM_FADE_IN, 200, 0, false);\n    \n}\n\nvoid ui_tick() {\n    tick_screen(currentScreen);\n}\n\n\n#endif\n"
         }
       ],
       "destinationFolder": "../picoStation-src/",
@@ -2850,29 +2850,29 @@
               "heightUnit": "px",
               "children": [
                 {
-                  "objID": "056eb776-c829-4b6d-8fe5-6c5daa981088",
-                  "type": "LVGLTextareaWidget",
-                  "left": 10,
-                  "top": 10,
-                  "width": 300,
-                  "height": 220,
+                  "objID": "fe28c722-1b50-4f41-ab95-cd49f0ac6bf5",
+                  "type": "LVGLTableWidget",
+                  "left": 5,
+                  "top": 5,
+                  "width": 310,
+                  "height": 230,
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
-                    "objID": "4ca8e5f7-6d80-45c1-9c38-efe71dd6be6f",
+                    "objID": "dac78c98-2f88-44a2-b98f-d3af4dda4594",
                     "useStyle": "default",
                     "conditionalStyles": [],
                     "childStyles": []
                   },
                   "timeline": [],
                   "eventHandlers": [],
-                  "identifier": "info_textarea",
+                  "identifier": "info_table",
                   "leftUnit": "px",
                   "topUnit": "px",
                   "widthUnit": "px",
                   "heightUnit": "px",
                   "children": [],
-                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SNAPPABLE",
+                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
                   "hiddenFlagType": "literal",
                   "clickableFlag": true,
                   "clickableFlagType": "literal",
@@ -2883,19 +2883,12 @@
                   "checkedStateType": "literal",
                   "disabledStateType": "literal",
                   "states": "",
-                  "useStyle": "style_info_textarea",
+                  "useStyle": "info_table",
                   "localStyles": {
-                    "objID": "ac5bc126-43fe-4bf8-80a2-02a0e0f374f5"
+                    "objID": "13c4e66c-597a-452e-ceda-b9810f82c069"
                   },
                   "group": "",
-                  "groupIndex": 0,
-                  "text": "",
-                  "textType": "literal",
-                  "placeholder": "",
-                  "oneLineMode": false,
-                  "passwordMode": false,
-                  "acceptedCharacters": "",
-                  "maxTextLength": 128
+                  "groupIndex": 0
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -3246,6 +3239,40 @@
         "childStyles": [],
         "definition": {
           "objID": "f7fcaa68-1ecc-4d99-c6f6-2e34f53cb59a"
+        }
+      },
+      {
+        "objID": "ed33d2e0-7851-4452-8a80-26197f1bf692",
+        "name": "info_table",
+        "forWidgetType": "LVGLTableWidget",
+        "childStyles": [],
+        "definition": {
+          "objID": "4892e0e4-acad-4d02-c105-eacbb35be6cb",
+          "definition": {
+            "MAIN": {
+              "DEFAULT": {
+                "bg_color": "background",
+                "bg_opa": 255,
+                "text_color": "text_color",
+                "text_font": "logisoso_14",
+                "text_opa": 255
+              }
+            },
+            "ITEMS": {
+              "DEFAULT": {
+                "bg_color": "background",
+                "bg_opa": 255,
+                "text_color": "text_color",
+                "text_font": "logisoso_14",
+                "pad_top": 2,
+                "pad_bottom": 2,
+                "pad_left": 2,
+                "pad_column": 2,
+                "pad_right": 2,
+                "pad_row": 2
+              }
+            }
+          }
         }
       }
     ],

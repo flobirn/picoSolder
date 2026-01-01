@@ -81,6 +81,12 @@ void remove_style_style_kb_textarea(lv_obj_t *obj);
 void add_style_style_power_led(lv_obj_t *obj);
 void remove_style_style_power_led(lv_obj_t *obj);
 
+// Style: info_table
+lv_style_t *get_style_info_table_MAIN_DEFAULT();
+lv_style_t *get_style_info_table_ITEMS_DEFAULT();
+void add_style_info_table(lv_obj_t *obj);
+void remove_style_info_table(lv_obj_t *obj);
+
 
 
 #ifdef __cplusplus

@@ -56,7 +56,7 @@ typedef struct _objects_t {
     lv_obj_t *obj11;
     lv_obj_t *chart;
     lv_obj_t *power_scale;
-    lv_obj_t *info_textarea;
+    lv_obj_t *info_table;
 } objects_t;
 
 extern objects_t objects;

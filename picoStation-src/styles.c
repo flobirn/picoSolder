@@ -522,6 +522,63 @@ void remove_style_style_power_led(lv_obj_t *obj) {
 };
 
 //
+// Style: info_table
+//
+
+void init_style_info_table_MAIN_DEFAULT(lv_style_t *style) {
+    lv_style_set_bg_color(style, lv_color_hex(theme_colors[active_theme_index][0]));
+    lv_style_set_bg_opa(style, 255);
+    lv_style_set_text_color(style, lv_color_hex(theme_colors[active_theme_index][1]));
+    lv_style_set_text_font(style, &ui_font_logisoso_14);
+    lv_style_set_text_opa(style, 255);
+};
+
+lv_style_t *get_style_info_table_MAIN_DEFAULT() {
+    static lv_style_t *style;
+    if (!style) {
+        style = lv_malloc(sizeof(lv_style_t));
+        lv_style_init(style);
+        init_style_info_table_MAIN_DEFAULT(style);
+    }
+    return style;
+};
+
+void init_style_info_table_ITEMS_DEFAULT(lv_style_t *style) {
+    lv_style_set_bg_color(style, lv_color_hex(theme_colors[active_theme_index][0]));
+    lv_style_set_bg_opa(style, 255);
+    lv_style_set_text_color(style, lv_color_hex(theme_colors[active_theme_index][1]));
+    lv_style_set_text_font(style, &ui_font_logisoso_14);
+    lv_style_set_pad_top(style, 2);
+    lv_style_set_pad_bottom(style, 2);
+    lv_style_set_pad_left(style, 2);
+    lv_style_set_pad_column(style, 2);
+    lv_style_set_pad_right(style, 2);
+    lv_style_set_pad_row(style, 2);
+};
+
+lv_style_t *get_style_info_table_ITEMS_DEFAULT() {
+    static lv_style_t *style;
+    if (!style) {
+        style = lv_malloc(sizeof(lv_style_t));
+        lv_style_init(style);
+        init_style_info_table_ITEMS_DEFAULT(style);
+    }
+    return style;
+};
+
+void add_style_info_table(lv_obj_t *obj) {
+    (void)obj;
+    lv_obj_add_style(obj, get_style_info_table_MAIN_DEFAULT(), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_add_style(obj, get_style_info_table_ITEMS_DEFAULT(), LV_PART_ITEMS | LV_STATE_DEFAULT);
+};
+
+void remove_style_info_table(lv_obj_t *obj) {
+    (void)obj;
+    lv_obj_remove_style(obj, get_style_info_table_MAIN_DEFAULT(), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_remove_style(obj, get_style_info_table_ITEMS_DEFAULT(), LV_PART_ITEMS | LV_STATE_DEFAULT);
+};
+
+//
 //
 //
 
@@ -542,6 +599,7 @@ void add_style(lv_obj_t *obj, int32_t styleIndex) {
         add_style_style_info_label,
         add_style_style_kb_textarea,
         add_style_style_power_led,
+        add_style_info_table,
     };
     add_style_funcs[styleIndex](obj);
 }
@@ -563,6 +621,7 @@ void remove_style(lv_obj_t *obj, int32_t styleIndex) {
         remove_style_style_info_label,
         remove_style_style_kb_textarea,
         remove_style_style_power_led,
+        remove_style_info_table,
     };
     remove_style_funcs[styleIndex](obj);
 }

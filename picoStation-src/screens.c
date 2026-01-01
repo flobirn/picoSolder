@@ -645,15 +645,12 @@ void create_screen_info() {
             {
                 lv_obj_t *parent_obj = obj;
                 {
-                    // info_textarea
-                    lv_obj_t *obj = lv_textarea_create(parent_obj);
-                    objects.info_textarea = obj;
-                    lv_obj_set_pos(obj, 10, 10);
-                    lv_obj_set_size(obj, 300, 220);
-                    lv_textarea_set_max_length(obj, 128);
-                    lv_textarea_set_one_line(obj, false);
-                    lv_textarea_set_password_mode(obj, false);
-                    add_style_style_info_textarea(obj);
+                    // info_table
+                    lv_obj_t *obj = lv_table_create(parent_obj);
+                    objects.info_table = obj;
+                    lv_obj_set_pos(obj, 5, 5);
+                    lv_obj_set_size(obj, 310, 230);
+                    add_style_info_table(obj);
                 }
             }
         }
@@ -731,6 +728,14 @@ void change_color_theme(uint32_t theme_index) {
     lv_style_set_bg_color(get_style_style_kb_textarea_MAIN_DEFAULT(), lv_color_hex(theme_colors[theme_index][0]));
     
     lv_style_set_text_color(get_style_style_kb_textarea_MAIN_DEFAULT(), lv_color_hex(theme_colors[theme_index][1]));
+    
+    lv_style_set_bg_color(get_style_info_table_MAIN_DEFAULT(), lv_color_hex(theme_colors[theme_index][0]));
+    
+    lv_style_set_text_color(get_style_info_table_MAIN_DEFAULT(), lv_color_hex(theme_colors[theme_index][1]));
+    
+    lv_style_set_bg_color(get_style_info_table_ITEMS_DEFAULT(), lv_color_hex(theme_colors[theme_index][0]));
+    
+    lv_style_set_text_color(get_style_info_table_ITEMS_DEFAULT(), lv_color_hex(theme_colors[theme_index][1]));
     
     lv_led_set_color(objects.obj1, lv_color_hex(theme_colors[theme_index][1]));
     

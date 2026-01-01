@@ -105,7 +105,7 @@ void my_touchpad_read( lv_indev_t * indev, lv_indev_data_t * data )
 {
     /*For example  ("my_..." functions needs to be implemented by you)*/
     uint16_t x, y;
-    bool touched = tft.getTouch( &x, &y );
+    bool touched = tft.getTouch( &x, &y, 100 );
     
     if(!touched) {
         data->state = LV_INDEV_STATE_RELEASED;
@@ -174,12 +174,13 @@ void setup()
     ui_register_setpoint_callback(&setpoint_handler);
     Serial.println( "ui setup done" );
 
+    ui_info_version(version_string);
     lv_mem_monitor(&mon2);
-    char mem_used_text[30];
     uint32_t mem_used = mon1.free_size - mon2.free_size;
-    lv_snprintf(mem_used_text, 30, "LVGL used memory: %6d\n", mem_used);
-    lv_textarea_add_text(objects.info_textarea, mem_used_text);
-    
+    ui_info_lvgl_bytes(mem_used);
+    ui_info_free_heap(getFreeHeap());
+    ui_info_voltages(12000, 5000, 3300);
+    ui_info_currents(4000, 500, 200);
     Serial.printf("LVGL allocated memory:%d\n", mem_used);
     Serial.printf("Free heap:%d\n", getFreeHeap());
 }

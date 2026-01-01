@@ -67,6 +67,7 @@ static  void move_children(lv_obj_t* from, lv_obj_t* to) {
 
 
 void ui_init_ext(){
+
     create_screens();
     ui_init_callbacks();
 
@@ -98,6 +99,22 @@ void ui_init_ext(){
     lv_chart_set_range(objects.chart, LV_CHART_AXIS_PRIMARY_Y, 0, 500);
     lv_chart_set_range(objects.chart, LV_CHART_AXIS_SECONDARY_Y, 0, 100);
     lv_chart_refresh(objects.chart); /*Required after direct set*/
+
+    //info table
+    lv_table_set_row_cnt(objects.info_table, 10);
+    lv_table_set_col_cnt(objects.info_table, 3);
+    for (int col=0; col<3;col++) {
+        lv_table_set_column_width(objects.info_table, col, 100);
+    }
+    lv_table_set_cell_ctrl(objects.info_table, 0, 1, LV_TABLE_CELL_CTRL_MERGE_RIGHT);
+    lv_table_set_cell_ctrl(objects.info_table, 1, 1, LV_TABLE_CELL_CTRL_MERGE_RIGHT);
+    lv_table_set_cell_ctrl(objects.info_table, 2, 1, LV_TABLE_CELL_CTRL_MERGE_RIGHT);
+
+    lv_table_set_cell_value(objects.info_table, 0, 0, "picoSolder");
+    lv_table_set_cell_value(objects.info_table, 1, 0, "LVGL space");
+    lv_table_set_cell_value(objects.info_table, 2, 0, "free heap");
+    
+
     lv_obj_set_tile(tv, main_tile, LV_ANIM_OFF);
     lv_scr_load_anim(tv, LV_SCR_LOAD_ANIM_FADE_IN, 200, 0, false);
     

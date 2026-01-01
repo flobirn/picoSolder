@@ -13,6 +13,16 @@ void ui_update_temperature(uint16_t temperature);
 void ui_register_setpoint_callback(p_setpoint_change_cb_t cb);
 /** initialize the values of the setpoints and the active setpoint */
 void ui_init_setpoints(uint16_t setpoint1, uint16_t setpoint2, uint16_t setpoint3, uint8_t active);
+/** update info version cell */
+void ui_info_version(char * version);
+/** update lvgl memory cell */
+void ui_info_lvgl_bytes(int bytes);
+/** update free heap cell */
+void ui_info_free_heap(int bytes);
+/** update info voltages */
+void ui_info_voltages(int v1, int v2, int v3);
+/** update info currents */
+void ui_info_currents(int i1, int i2, int i3);
 
 /** set active state */
 void ui_set_active();

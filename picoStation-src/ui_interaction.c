@@ -2,6 +2,14 @@
 #include "ui_callbacks.h"
 #include "ui.h"
 
+enum infolines {
+    LINE_VERSION,
+    LINE_LVGL_MEMORY,
+    LINE_FREE_HEAP,
+    LINE_VOLTAGES,
+    LINE_CURRENTS
+};
+
 uint8_t max_power = 100;
 
 void ui_update_power_level(uint8_t level) {
@@ -85,4 +93,40 @@ void ui_set_error() {
 
 void ui_set_idle() {
     lv_obj_set_style_bg_opa(objects.temperature_container, 0, 0);
+}
+
+void ui_info_version(char * version) {
+    lv_table_set_cell_value(objects.info_table, LINE_VERSION, 1, version);
+}
+
+void ui_info_lvgl_bytes(int bytes){
+    char text[13];
+    lv_snprintf(text, 13, "%6d bytes", bytes);
+    lv_table_set_cell_value(objects.info_table, LINE_LVGL_MEMORY, 1, text);
+}
+
+void ui_info_free_heap(int bytes) {
+    char text[13];
+    lv_snprintf(text, 13, "%6d bytes", bytes);
+    lv_table_set_cell_value(objects.info_table, LINE_FREE_HEAP, 1, text);
+}
+
+void ui_info_voltages(int v1, int v2, int v3) {
+    char text[9];
+    lv_snprintf(text, 9, "%5d mV", v1);
+    lv_table_set_cell_value(objects.info_table, LINE_VOLTAGES, 0, text);
+    lv_snprintf(text, 9, "%5d mV", v2);
+    lv_table_set_cell_value(objects.info_table, LINE_VOLTAGES, 1, text);
+    lv_snprintf(text, 9, "%5d mV", v3);
+    lv_table_set_cell_value(objects.info_table, LINE_VOLTAGES, 2, text);
+}
+
+void ui_info_currents(int i1, int i2, int i3) {
+    char text[9];
+    lv_snprintf(text, 9, "%5d mA", i1);
+    lv_table_set_cell_value(objects.info_table, LINE_CURRENTS, 0, text);
+    lv_snprintf(text, 9, "%5d mA", i2);
+    lv_table_set_cell_value(objects.info_table, LINE_CURRENTS, 1, text);
+    lv_snprintf(text, 9, "%5d mA", i3);
+    lv_table_set_cell_value(objects.info_table, LINE_CURRENTS, 2, text);
 }

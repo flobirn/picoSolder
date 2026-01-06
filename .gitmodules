@@ -1,0 +1,4 @@
+[submodule "picoStation-src/Adafruit_INA3221"]
+	path = picoStation-src/Adafruit_INA3221
+	url = https://github.com/flobirn/Adafruit_INA3221
+	branch = fb_mV_and_mA

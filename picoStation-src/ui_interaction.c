@@ -6,6 +6,7 @@ enum infolines {
     LINE_VERSION,
     LINE_LVGL_MEMORY,
     LINE_FREE_HEAP,
+    LINE_POWER_SUPERVISION,
     LINE_VOLTAGES,
     LINE_CURRENTS
 };
@@ -112,21 +113,36 @@ void ui_info_free_heap(int bytes) {
 }
 
 void ui_info_voltages(int v1, int v2, int v3) {
-    char text[9];
-    lv_snprintf(text, 9, "%5d mV", v1);
+    char text[10];
+    lv_snprintf(text, 10, "%6d mV", v1);
     lv_table_set_cell_value(objects.info_table, LINE_VOLTAGES, 0, text);
-    lv_snprintf(text, 9, "%5d mV", v2);
+    lv_snprintf(text, 10, "%6d mV", v2);
     lv_table_set_cell_value(objects.info_table, LINE_VOLTAGES, 1, text);
-    lv_snprintf(text, 9, "%5d mV", v3);
+    lv_snprintf(text, 10, "%6d mV", v3);
     lv_table_set_cell_value(objects.info_table, LINE_VOLTAGES, 2, text);
 }
 
 void ui_info_currents(int i1, int i2, int i3) {
-    char text[9];
-    lv_snprintf(text, 9, "%5d mA", i1);
+    char text[10];
+    lv_snprintf(text, 10, "%6d mA", i1);
     lv_table_set_cell_value(objects.info_table, LINE_CURRENTS, 0, text);
-    lv_snprintf(text, 9, "%5d mA", i2);
+    lv_snprintf(text, 10, "%6d mA", i2);
     lv_table_set_cell_value(objects.info_table, LINE_CURRENTS, 1, text);
-    lv_snprintf(text, 9, "%5d mA", i3);
+    lv_snprintf(text, 10, "%6d mA", i3);
     lv_table_set_cell_value(objects.info_table, LINE_CURRENTS, 2, text);
+}
+
+void ui_info_bus(uint8_t bus, int voltage, int current){
+    if (bus > 2) return;
+    char text[10];
+    lv_snprintf(text, 10, "%6d mV", voltage);
+    lv_table_set_cell_value(objects.info_table, LINE_VOLTAGES, bus, text);
+    lv_snprintf(text, 10, "%6d mA", current);
+    lv_table_set_cell_value(objects.info_table, LINE_CURRENTS, bus, text);
+}
+
+void ui_info_pos(uint8_t i2c, uint16_t manufacturer_id) {
+    char text[42];
+    lv_snprintf(text, 42, "Power Supervisor at I2C: 0x%02X, ID: 0x%04X", i2c, manufacturer_id);
+    lv_table_set_cell_value(objects.info_table, LINE_POWER_SUPERVISION, 0, text);
 }

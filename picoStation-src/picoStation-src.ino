@@ -12,6 +12,8 @@
 #include "picoutils.h"
 #include "ui_interaction.h"
 
+#include "coremessages.h"
+
 /*To use the built-in examples and demos of LVGL uncomment the includes below respectively.
  *You also need to copy `lvgl/examples` to `lvgl/src/examples`. Similarly for the demos `lvgl/demos` to `lvgl/src/demos`.
  *Note that the `lv_examples` library is for LVGL v7 and you shouldn't install it for this version (since LVGL v8)
@@ -24,6 +26,10 @@
 #define TFT_HOR_RES   320
 #define TFT_VER_RES   240
 #define TFT_ROTATION  LV_DISPLAY_ROTATION_90
+
+// multicore setup
+bool core1_separate_stack = true;
+
 
 /*LVGL draw into this buffer, 1/10 screen size usually works well. The size is in bytes*/
 #define DRAW_BUF_SIZE (TFT_HOR_RES * TFT_VER_RES / 10 * (LV_COLOR_DEPTH / 8))
@@ -81,7 +87,7 @@ void touch_calibrate()
   tft.println("Calibration complete!");
   tft.println("Calibration code sent to Serial port.");
 
-  delay(1000);
+
 }
 
 /* LVGL calls it when a rendered image needs to copied to the display*/
@@ -179,14 +185,32 @@ void setup()
     uint32_t mem_used = mon1.free_size - mon2.free_size;
     ui_info_lvgl_bytes(mem_used);
     ui_info_free_heap(getFreeHeap());
-    ui_info_voltages(12000, 5000, 3300);
-    ui_info_currents(4000, 500, 200);
+    //ui_info_voltages(12000, 5000, 3300);
+    //ui_info_currents(4000, 500, 200);
     Serial.printf("LVGL allocated memory:%d\n", mem_used);
     Serial.printf("Free heap:%d\n", getFreeHeap());
+
+    delay(1000);
 }
 
 void loop()
 {
+    message_t message;
+    if (rp2040.fifo.pop_nb(&message.bytes)) {
+      switch (message.msg.type) {
+        case MSG_3V3:
+          ui_info_bus(0, message.bus_0.voltage_mv, message.bus_0.current_ma);
+          break;
+        case MSG_5V:
+          ui_info_bus(1, message.bus_1.voltage_mv, message.bus_1.current_ma);
+          break;
+        case MSG_12V:
+          ui_info_bus(2, message.heater_measurement.voltage_mv, message.heater_measurement.current_10ma * 10);
+          break;
+        case MSG_POS:
+          ui_info_pos(message.pos.i2c_addr, message.pos.manufacturer_id);
+      }
+    }
     uint32_t sleep_time_ms = lv_timer_handler();
     if(sleep_time_ms == LV_NO_TIMER_READY){
 	    sleep_time_ms =  LV_DEF_REFR_PERIOD;
@@ -200,4 +224,11 @@ void loop()
       ui_update_temperature(lv_rand(200,380));
     }
     counter++;
+/*    if (counter % 100 == 0) {
+      message_t command;
+      command.bytes = 0;
+      command.msg.type = 1;
+      command.command.go_active = 1;
+      rp2040.fifo.push_nb(command.bytes);
+    }*/
 }

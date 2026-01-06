@@ -228,14 +228,14 @@ style=autoresize</panel_attributes>
     <coordinates>
       <x>990</x>
       <y>2030</y>
-      <w>140</w>
+      <w>110</w>
       <h>100</h>
     </coordinates>
     <panel_attributes>states:
 0 - not active
 1 - active
-2 - active in stand
-3 - error
+2 - standby
+3 - idle
 style=autoresize</panel_attributes>
     <additional_attributes/>
   </element>
@@ -307,13 +307,13 @@ style=autoresize</panel_attributes>
     <coordinates>
       <x>690</x>
       <y>2470</y>
-      <w>260</w>
+      <w>280</w>
       <h>110</h>
     </coordinates>
-    <panel_attributes>12V_bus &lt;&lt;type=12&gt;&gt;
+    <panel_attributes>12V_bus &lt;&lt;type=7&gt;&gt;
 --
-12v_diff_mV : int32_t:14 &lt;&lt;packed&gt;&gt;
-current_mA  : int32_t:14 &lt;&lt;packed&gt;&gt;
+12v_mV       : uint32_t:15 &lt;&lt;packed&gt;&gt;
+current_10mA  : int32_t:13 &lt;&lt;packed&gt;&gt;
 
 
 style=autoresize</panel_attributes>
@@ -354,7 +354,7 @@ style=autoresize</panel_attributes>
       <w>260</w>
       <h>110</h>
     </coordinates>
-    <panel_attributes>5V_bus &lt;&lt;type=5&gt;&gt;
+    <panel_attributes>5V_bus &lt;&lt;type=6&gt;&gt;
 --
 5v_mV         : uint32_t:14 &lt;&lt;packed&gt;&gt;
 current_mA : int32_t:14 &lt;&lt;packed&gt;&gt;
@@ -371,7 +371,7 @@ style=autoresize</panel_attributes>
       <w>260</w>
       <h>110</h>
     </coordinates>
-    <panel_attributes>3V3_bus &lt;&lt;type=3&gt;&gt;
+    <panel_attributes>3V3_bus &lt;&lt;type=5&gt;&gt;
 --
 3v3_mV     : uint32_t:14 &lt;&lt;packed&gt;&gt;
 current_mA : int32_t:14 &lt;&lt;packed&gt;&gt;
@@ -407,14 +407,15 @@ style=autoresize</panel_attributes>
     <coordinates>
       <x>690</x>
       <y>2630</y>
-      <w>240</w>
-      <h>90</h>
+      <w>260</w>
+      <h>110</h>
     </coordinates>
-    <panel_attributes>tool_info &lt;&lt;type=4&gt;&gt;
+    <panel_attributes>tool_info &lt;&lt;type=3&gt;&gt;
 --
-tool_id      : uint32_t:8 &lt;&lt;packed&gt;&gt;
-i2c_addr   : uint32_t:8 &lt;&lt;packed&gt;&gt;
-tool_temp : uint32_t:8 &lt;&lt;packed&gt;&gt;
+tool_id           : uint32_t:4 &lt;&lt;packed&gt;&gt;
+tool_in_stand : uint32_t:1 &lt;&lt;packed&gt;&gt;
+i2c_addr        : uint32_t:8 &lt;&lt;packed&gt;&gt;
+tool_temp      : uint32_t:8 &lt;&lt;packed&gt;&gt;
 style=autoresize</panel_attributes>
     <additional_attributes/>
   </element>
@@ -426,7 +427,7 @@ style=autoresize</panel_attributes>
       <w>280</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>tip_info &lt;&lt;type=6&gt;&gt;
+    <panel_attributes>tip_info &lt;&lt;type=4&gt;&gt;
 --
 tip_mohms      : uint32_t:28 &lt;&lt;packed&gt;&gt;
 style=autoresize</panel_attributes>
@@ -989,9 +990,9 @@ style=autoresize</panel_attributes>
   <element>
     <id>UMLUseCase</id>
     <coordinates>
-      <x>880</x>
+      <x>890</x>
       <y>1020</y>
-      <w>140</w>
+      <w>120</w>
       <h>60</h>
     </coordinates>
     <panel_attributes>every 1s

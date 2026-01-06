@@ -23,6 +23,12 @@ void ui_info_free_heap(int bytes);
 void ui_info_voltages(int v1, int v2, int v3);
 /** update info currents */
 void ui_info_currents(int i1, int i2, int i3);
+/** update info voltages */
+void ui_info_bus(uint8_t bus, int voltage, int current);
+/** update info power supervisor */
+void ui_info_pos(uint8_t i2c, uint16_t manufacturer_id);
+
+
 
 /** set active state */
 void ui_set_active();

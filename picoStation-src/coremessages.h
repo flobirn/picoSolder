@@ -23,6 +23,23 @@ typedef enum {
     ERR_OVERVOL,
     ERR_ZEROFAIL
 } error_code_t;
+
+typedef struct __attribute__((packed)) {
+    uint8_t missing_tool:1;
+    uint8_t missing_tip:1;
+    uint8_t missing_pos:1;
+    uint8_t missing_zero_crossing_signal:1;
+    uint8_t over_temp:1;
+    uint8_t over_current:1;
+    uint8_t over_voltage:1;
+    uint8_t reserve:1;
+} error_fields_t;
+
+typedef union {
+    uint8_t        bits;
+    error_fields_t fields;
+} error_register_t;
+
 typedef enum {
     STATE_NOT_ACTIVE = 0, /** see errors */
     STATE_ACTIVE,
@@ -47,7 +64,7 @@ typedef struct __attribute__((packed)) {
     uint32_t heater_temperature:10;
     uint32_t power_level:4;
     uint32_t state:2;
-    uint32_t error:4;
+    uint32_t error:8;
 } state_message_t;
 
 /** delivered power message */

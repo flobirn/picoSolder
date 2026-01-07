@@ -14,6 +14,9 @@
 
 #include "coremessages.h"
 
+#include "picoStation-pins.h"
+
+
 /*To use the built-in examples and demos of LVGL uncomment the includes below respectively.
  *You also need to copy `lvgl/examples` to `lvgl/src/examples`. Similarly for the demos `lvgl/demos` to `lvgl/src/demos`.
  *Note that the `lv_examples` library is for LVGL v7 and you shouldn't install it for this version (since LVGL v8)
@@ -140,8 +143,8 @@ static void setpoint_handler(uint16_t setpoint) {
 
 void setup()
 {
-    String LVGL_Arduino = "Hello Arduino! ";
-    LVGL_Arduino += String('V') + lv_version_major() + "." + lv_version_minor() + "." + lv_version_patch();
+    pinMode(HEATER_PIN, OUTPUT);
+    digitalWrite(HEATER_PIN, 0);
 
     Serial.begin( 115200 );
     tft.init();

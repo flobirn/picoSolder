@@ -3,7 +3,7 @@
 #include "ui.h"
 
 enum infolines {
-    LINE_VERSION,
+    LINE_VERSION = 0,
     LINE_LVGL_MEMORY,
     LINE_FREE_HEAP,
     LINE_POWER_SUPERVISION,

@@ -110,6 +110,13 @@ void ui_init_ext(){
     lv_table_set_cell_ctrl(objects.info_table, 1, 1, LV_TABLE_CELL_CTRL_MERGE_RIGHT);
     lv_table_set_cell_ctrl(objects.info_table, 2, 1, LV_TABLE_CELL_CTRL_MERGE_RIGHT);
 
+    /* power supervision line */
+    lv_table_set_cell_ctrl(objects.info_table, 3, 0, LV_TABLE_CELL_CTRL_MERGE_RIGHT);
+    lv_table_set_cell_ctrl(objects.info_table, 3, 1, LV_TABLE_CELL_CTRL_MERGE_RIGHT);
+    lv_table_set_cell_ctrl(objects.info_table, 3, 2, LV_TABLE_CELL_CTRL_MERGE_RIGHT);
+    lv_table_set_cell_ctrl(objects.info_table, 3, 3, LV_TABLE_CELL_CTRL_MERGE_RIGHT);
+    lv_table_set_cell_ctrl(objects.info_table, 3, 4, LV_TABLE_CELL_CTRL_MERGE_RIGHT);
+
     lv_table_set_cell_value(objects.info_table, 0, 0, "picoSolder");
     lv_table_set_cell_value(objects.info_table, 1, 0, "LVGL space");
     lv_table_set_cell_value(objects.info_table, 2, 0, "free heap");
